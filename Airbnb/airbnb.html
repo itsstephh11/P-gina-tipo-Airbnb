@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Pérez - Airbnb Puebla</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --airbnb-color: #FF385C;
+            --text-dark: #222222;
+            --text-gray: #717171;
+            --border-light: #dddddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 20px 80px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--airbnb-color);
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .title-section h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Galería de Imágenes */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.3s;
+        }
+
+        .photo-gallery img:hover {
+            filter: brightness(0.9);
+        }
+
+        .main-img {
+            grid-row: span 2;
+        }
+
+        /* Contenido Principal y Reserva */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 80px;
+        }
+
+        .host-info {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .amenities {
+            padding: 32px 0;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+
+        /* Tarjeta de Reserva */
+        .reservation-card {
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .price {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-weight: bold;
+        }
+
+        .booking-button {
+            background-color: var(--airbnb-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .booking-details {
+            border: 1px solid #b0b0b0;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .date-picker {
+            display: flex;
+            border-bottom: 1px solid #b0b0b0;
+        }
+
+        .date-item {
+            flex: 1;
+            padding: 10px;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .date-item div {
+            font-size: 14px;
+            text-transform: none;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .content-layout { grid-template-columns: 1fr; }
+            .photo-gallery { grid-template-columns: 1fr; }
+            header { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fab fa-airbnb"></i> airbnb</div>
+    <div class="user-menu"><i class="fas fa-bars"></i> <i class="fas fa-user-circle"></i></div>
+</header>
+
+<main>
+    <section class="title-section">
+        <h1>Casa Pérez</h1>
+        <div class="stats-bar">
+            <span>⭐ 4.99 · 170 evaluaciones · Puebla, México</span>
+            <div>
+                <u>Compartir</u> &nbsp;&nbsp; <u>Guardar</u>
+            </div>
+        </div>
+    </section>
+
+    <section class="photo-gallery">
+        <img src="sala.jpg" class="main-img" alt="Sala principal">
+        <img src="comedor.jpg" alt="Comedor">
+        <img src="cocina.jpg" alt="Comedor">
+
+    </section>
+
+    <div class="content-layout">
+        <section>
+            <div class="host-info">
+                <h2>Two-story house. Anfitrión: Stephanie Pérez</h2>
+                <p> 2 Bedrooms · 2 Bathrooms · 1 kitchen · 1 livingroom · 1 rooft garden</p>
+            </div>
+
+            <div class="amenities">
+                <h3>Lo que este lugar ofrece</h3>
+                <div class="amenities-grid">
+                    <div class="amenity-item"><i class="fas fa-utensils"></i> kitchen</div>
+                    <div class="amenity-item"><i class="fas fa-wifi"></i> Wifi</div>
+                    <div class="amenity-item"><i class="fas fa-tv"></i> TV</div>
+                    <div class="amenity-item"><i class="fas fa-car"></i> Free parking</div>
+                    <div class="amenity-item"><i class="fas fa-snowflake"></i> Hot water</div>
+                </div>
+            </div>
+        </section>
+
+        <aside>
+            <div class="reservation-card">
+                <div class="price"><span>$8,000 MXN</span> / 5 nights</div>
+                
+                <div class="booking-details">
+                    <div class="date-picker">
+                        <div class="date-item" style="border-right: 1px solid #b0b0b0;">
+                            Llegada
+                            <div>31/8/2025</div>
+                        </div>
+                        <div class="date-item">
+                            Salida
+                            <div>5/9/2025</div>
+                        </div>
+                    </div>
+                    <div class="date-item" style="padding: 10px;">
+                        Huéspedes
+                        <div>4 guests</div>
+                    </div>
+                </div>
+
+                <button class="booking-button">Reserve</button>
+                <p style="text-align: center; color: var(--text-gray); font-size: 14px; margin-top: 15px;">No se cobrará nada todavía</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<main>
+<section style="max-width: 1120px; margin: 40px auto; padding: 0 20px; border-top: 1px solid #dddddd; padding-top: 40px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        
+        <div>
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px;">*Bedroom 2*</h3>
+                <ul style="list-style: none; padding-left: 0; color: #222;">
+                    <li style="margin-bottom: 8px;">• There is a Tv next to the closets</li>
+                    <li style="margin-bottom: 8px;">• There is a bed in front of the Tv</li>
+                    <li style="margin-bottom: 8px;">• There is a closet</li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px;">*Bathroom*</h3>
+                <ul style="list-style: none; padding-left: 0; color: #222;">
+                    <li style="margin-bottom: 8px;">• There is a little shower</li>
+                    <li style="margin-bottom: 8px;">• There is a toilet next to shower</li>
+                    <li style="margin-bottom: 8px;">• There is a sink</li>
+                </ul>
+            </div>
+
+            <div style="font-size: 16px; line-height: 2;">
+                <p>There a stairs</p>
+            </div>
+        </div>
+
+       <section class="photo-gallery" style="max-width: 1120px; margin: 20px auto; padding: 0 20px;">
+    <div class="main-img" style="position: relative; overflow: hidden; width: 100%; height: 600px; border-radius: 12px; background-color: #000;">
+        
+        <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;" title="Stairs">
+            <source src="piso2.mp4" type="video/mp4">
+            Tu navegador no soporta el formato de video.
+        </video>
+        
+        <div style="position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.8); padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold;">
+            Vista previa de la casa
+        </div>
+    </div>
+    
+    <img src="recamara.jpg" style="width: 250%; height: 250%; border-radius: 20px" alt="Bedroom">
+    
+</section>
+        </main>
+
+<main>
+<section style="max-width: 1120px; margin: 40px auto; padding: 0 20px; border-top: 1px solid #dddddd; padding-top: 40px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        
+        <div>
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px;">*Roof garden*</h3>
+                <ul style="list-style: none; padding-left: 0; color: #222;">
+                    <li style="margin-bottom: 8px;">• There is a roof garden</li>
+                
+                </ul>
+            </div>
+        <div>
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px;">*Bathroom*</h3>
+                <ul style="list-style: none; padding-left: 0; color: #222;">
+                    <li style="margin-bottom: 8px;">• There is a Bathroom</li>
+                    <li style="margin-bottom: 8px;">• There is a toilet next to shower</li>
+                    <li style="margin-bottom: 8px;">• There is a sink</li>
+                
+                </ul>
+            </div>
+
+        </div>
+
+    <div class="main-img" style="position: relative; overflow: hidden; width: 100%; height: 600px; border-radius: 12px;">
+        
+        <video autoplay muted loop playsinline style="width: 60%; height: 60%; object-fit: cover;" title="Roof">
+            <source src="rooft.mp4" type="video/mp4">
+            Tu navegador no soporta el formato de video.
+        </video>
+        </div>
+        
+    </div>
+    <div class="main-img" style="position: relative; overflow: hidden; width: 100%; height: 600px; border-radius: 12px;">
+        
+        <video autoplay muted loop playsinline style="width: 60%; height: 60%; object-fit: cover;" title="Bathroom">
+            <source src="baño1.mp4" type="video/mp4">
+            Tu navegador no soporta el formato de video.
+        </video>
+        </div>
+    </div>
+</section>
+</main>
+<main>
+<section style="max-width: 1120px; margin: 60px auto; text-align: center; border-top: 1px solid #dddddd; padding-top: 50px;">
+    
+    <div style="display: inline-block; position: relative; margin-bottom: 20px;">
+        <span style="font-size: 80px; font-weight: bold; color: #222;">4.95</span>
+        <div style="display: flex; justify-content: center; gap: 5px; margin-top: -10px;">
+            <i class="fas fa-leaf" style="transform: scaleX(-1); color: #222; font-size: 30px;"></i>
+            <i class="fas fa-leaf" style="color: #222; font-size: 30px;"></i>
+        </div>
+    </div>
+
+    <h2 style="font-size: 22px; margin-bottom: 10px;">Favorite among guests</h2>
+    <p style="color: #717171; max-width: 400px; margin: 0 auto 40px;">
+        This accommodation is a favorite on Airbnb, according to ratings, reviews, and reliability among travelers.
+    </p>
+
+    <div style="border: 1px solid #dddddd; border-radius: 12px; padding: 24px; display: inline-block; background: white;">
+        <h3 style="text-align: left; margin-bottom: 20px;">5 nights in Puebla</h3>
+        <p style="text-align: left; color: #717171; font-size: 14px; margin-top: -15px; margin-bottom: 20px;">July 28, 2025 - August 2, 2025</p>
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+        <div style="display: flex; gap: 40px;">
+            <input id="julio" placeholder="Calendario Julio">
+            <input id="agosto" placeholder="Calendario Agosto">
+        </div>
+        <script>
+            flatpickr("#julio", {
+                defaultDate: "2025-07-01"
+                });
+
+            flatpickr("#agosto", {
+                defaultDate: "2025-08-01"
+                });
+</script>
+        <div style="text-align: right; margin-top: 15px;">
+            <a href="#" style="color: #222; font-weight: 600; font-size: 14px;">Delete dates</a>
+        </div>
+    </div>
+</section>
+</main>
+</body>
+</html>
